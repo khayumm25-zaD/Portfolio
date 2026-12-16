@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" class="is-booting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KHAYUM — AI/ML Engineer · Agentic AI · Automation</title>
+<meta name="description" content="Welcome to my world. Portfolio of Khayum Mohammad — AI/ML engineer building agentic AI, LLM applications and automation workflows. Hyderabad, India.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+
+<link rel="preload" href="public/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/styles/app.css?v=2">
+<link rel="stylesheet" href="src/styles/universe.css?v=2">
+<link rel="stylesheet" href="src/styles/chrono.css?v=3">
+<link rel="stylesheet" href="src/styles/projects.css?v=2">
+<link rel="stylesheet" href="src/styles/finale.css?v=2">
+<link rel="stylesheet" href="src/styles/content.css?v=2">
+<link rel="stylesheet" href="src/styles/fx.css?v=1">
+</head>
+<body id="top">
+
+<!-- the real heading, for search engines and screen readers; the visible
+     wordmark is drawn on the canvas so video can be clipped inside its letters -->
+<h1 class="sr-only">KHAYUM MOHAMMAD — AI/ML Engineer, Agentic AI, LLM Applications, Automation. Welcome to my world.</h1>
+
+<div class="stage-wrap">
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- ------------------------------------------------------------------ -->
+  <header class="hdr" id="hdr">
+    <svg class="hdr__rule" id="hdrRule" aria-hidden="true" preserveAspectRatio="none">
+      <polyline id="hdrRulePath" fill="none" stroke="currentColor" stroke-width="1.25"
+                vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <a class="hdr__mark" href="#" aria-label="Khayum, home">
+      <span class="mark-word">KHAYUM</span>
+    </a>
+
+    <span class="hdr__div" aria-hidden="true"></span>
+
+    <p class="hdr__roles">
+      <span>AI/ML Engineer</span><span>Agentic AI</span><span>Automation</span>
+    </p>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul>
+        <li><a href="#top" class="is-active" data-nav>Home</a></li>
+        <li><a href="#work" data-nav>Work</a></li>
+        <li><a href="#chrono" data-nav>About</a></li>
+        <li><a href="#skills" data-nav>Skills</a></li>
+        <li><a href="#fin" data-nav>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hdr__meta">
+      <span class="hdr__metaLabel">Portfolio — MMXXVI</span>
+      <span class="hdr__pips" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+
+    <button class="hdr__burger" id="burger" aria-expanded="false" aria-controls="hdrNavMobile">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </header>
+
+  <!-- ------------------------------------------------------------------ -->
+  <div class="furniture" aria-hidden="true">
+    <p class="welcome" id="welcome">
+      <b class="welcome__dots">•••</b>
+      <span class="welcome__text">Welcome to my world</span>
+      <b class="welcome__dots">•••</b>
+    </p>
+
+    <p class="chip chip--artist" id="chipArtist"><span>•AI Engineer Khayum•</span></p>
+    <p class="chip chip--legend" id="chipLegend"><span>•Builder•</span></p>
+
+    <div class="arrows arrows--l" id="arrowsL"></div>
+    <div class="arrows arrows--r" id="arrowsR"></div>
+    <!-- only the bottom-right grid remains: the top-left one sat under the
+         navigation and fought with it -->
+    <div class="grid-dots grid-dots--br" id="dotsBR"></div>
+  </div>
+
+  <div class="pitch">
+    <p>AI &amp; Automation Intern at Digital Mojo. I build <b>LLM applications</b> and <b>n8n workflows</b> with Python, OpenAI and Gemini.</p>
+    <div>
+      <a class="btn btn--solid" href="#work">View my work</a>
+      <a class="btn" href="mailto:khayumm25@gmail.com">Email me</a>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------------ -->
+  <nav class="menu" id="menu" aria-label="Primary, expanded" hidden>
+    <ul>
+      <li><a href="#top" class="is-active" data-nav>Home</a></li>
+      <li><a href="#work" data-nav>Work</a></li>
+      <li><a href="#chrono" data-nav>About</a></li>
+      <li><a href="#skills" data-nav>Skills</a></li>
+      <li><a href="#fin" data-nav>Contact</a></li>
+    </ul>
+    <p class="menu__tag">••• Welcome to my world •••</p>
+  </nav>
+
+  <!-- ------------------------------------------------------------------ -->
+  <div class="boot" id="boot">
+    <div class="boot__bar"><i id="bootFill"></i></div>
+    <button class="boot__enter" id="bootEnter" hidden>
+      <span>Enter</span>
+    </button>
+  </div>
+
+  <noscript>
+    <div class="fallback">
+      <p>KHAYUM</p>
+      <small>This opening is an animated experience. Please enable JavaScript.</small>
+    </div>
+  </noscript>
+</div>
+
+<main class="flow">
+  <!-- the hero above is position:fixed, so this reserves its scroll height -->
+  <div class="hero-spacer" aria-hidden="true"></div>
+
+  <!-- ==================================================================== -->
+  <!-- The creative-universe film itself, played as supplied. All labels and
+       cards are part of the footage; the DOM adds only what a screen reader
+       needs and a veil that breathes over the loop seam. -->
+  <section class="universe" id="universe" aria-labelledby="uniTitle">
+    <header class="universe__title" id="uniTitle">
+      <p class="universe__over">Scene 02</p>
+      <h2 class="universe__name">The AI<br>Universe</h2>
+      <p class="universe__sub">Models · Agents · Workflows · Impact</p>
+    </header>
+    <ul class="sr-only">
+      <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>SQL</li>
+      <li>Claude API</li><li>OpenAI API</li><li>Gemini API</li><li>Prompt Engineering</li>
+      <li>AI Agents</li><li>Embeddings and RAG</li><li>n8n</li><li>WhatsApp Business API</li>
+      <li>Webhooks</li><li>React</li><li>Node.js</li><li>Express.js</li><li>FastAPI</li>
+      <li>Streamlit</li><li>Next.js</li><li>Supabase</li><li>PostgreSQL</li><li>SQLite</li>
+      <li>MySQL</li><li>Firebase</li><li>Git</li><li>Docker</li><li>Postman</li><li>GCP</li>
+    </ul>
+    <video id="uniFilm" muted playsinline loop preload="metadata"
+           poster="public/media/universe.jpg" aria-hidden="true">
+      <source src="public/media/universe.mp4?v=6" type="video/mp4">
+    </video>
+    <div class="universe__veil" id="uniVeil" aria-hidden="true"></div>
+    <button class="uni-sound" id="uniSound" type="button" aria-pressed="false">
+      <span class="uni-sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="uni-sound__label">Sound off</span>
+    </button>
+  </section>
+
+  <!-- ==================================================================== -->
+  <section class="info" id="skills" aria-labelledby="skillsTitle">
+    <h2 id="skillsTitle">Skills</h2>
+    <div class="info__grid">
+      <article><h3>Programming</h3><ul class="tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li></ul></article>
+      <article><h3>AI &amp; LLM</h3><ul class="tags"><li>OpenAI API</li><li>Gemini API</li><li>LLM applications</li><li>Prompt engineering</li><li>Embeddings fundamentals</li><li>RAG fundamentals</li></ul></article>
+      <article><h3>AI automation</h3><ul class="tags"><li>n8n</li><li>Workflow automation</li><li>WhatsApp Business API</li><li>Webhooks</li><li>API integration</li></ul></article>
+      <article><h3>Frameworks</h3><ul class="tags"><li>FastAPI</li><li>Streamlit</li><li>React</li><li>Next.js</li><li>Spring Boot</li></ul></article>
+      <article><h3>Databases</h3><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>Supabase</li><li>Firebase</li></ul></article>
+      <article><h3>Tools &amp; platforms</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>Docker</li><li>Postman</li><li>GCP</li></ul></article>
+    </div>
+  </section>
+
+  <section class="chrono" id="chrono" aria-labelledby="chronoTitle">
+    <div class="chrono__pin">
+      <canvas id="chronoEmbers" aria-hidden="true"></canvas>
+      <p class="chrono__over">2021 — 2026</p>
+      <h2 class="chrono__title" id="chronoTitle">A Journey Through Time</h2>
+      <div class="chrono__stage">
+        <div class="chrono__dial" id="chronoDial"></div>
+        <div class="chrono__story" id="chronoStory" aria-live="polite"></div>
+      </div>
+      <div class="chrono__deck" id="chronoDeck"></div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <section class="gallery" id="gallery" aria-labelledby="galleryTitle">
+    <div class="gallery__pin">
+      <canvas id="galleryStage" aria-hidden="true"></canvas>
+
+      <div class="gallery__world">
+        <div class="gallery__deck" id="galleryDeck"></div>
+        <img class="gallery__person" id="galleryPerson"
+             src="public/projects/person.png" alt="" draggable="false">
+      </div>
+
+      <h2 class="g-label g-label--projects" id="galleryTitle">Projects</h2>
+      <p class="g-label g-label--ideas" aria-hidden="true">
+        Agents<br>Workflows<br>Automation<br><b>Real Impact</b>
+      </p>
+      <p class="g-label g-label--scroll" aria-hidden="true">
+        Scroll<br>Explore<br>Interact
+      </p>
+      <p class="g-label g-label--real" aria-hidden="true">
+        Real<br>Projects<br>Real<br>Stories
+      </p>
+      <p class="g-label g-label--tomorrow" aria-hidden="true">
+        Building<br>A Smarter<br>Tomorrow
+      </p>
+      <span class="g-label g-label--num" id="galleryNum" aria-hidden="true">01</span>
+    </div>
+  </section>
+
+<section class="info" id="work" aria-labelledby="workTitle">
+    <h2 id="workTitle">Selected work</h2>
+    <div class="info__grid">
+      <article><h3>WhatsApp Funnel &amp; Business Workflow</h3><p>Automated WhatsApp conversations for real-estate leads: handles inbound messages, drafts AI-assisted replies and captures lead details into a Supabase CRM.</p><ul class="tags"><li>n8n</li><li>WhatsApp Business API</li><li>OpenAI</li><li>Supabase</li></ul></article>
+      <article><h3>AI-Powered QA Platform</h3><p>Generates functional, negative and edge-case test scenarios with Gemini, then runs them through Selenium, Playwright and pytest.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>Gemini API</li><li>PostgreSQL</li></ul></article>
+      <article><h3>AI Resume Analyzer</h3><p>Processes resumes and compares candidate skills against job descriptions.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>Streamlit</li></ul></article>
+      <article><h3>JobPilot</h3><p>Application tracking platform with OpenAI-based resume and job-description matching, automated tests and CI/CD on GitHub Actions.</p><ul class="tags"><li>React</li><li>PostgreSQL</li><li>OpenAI API</li></ul></article>
+      <article><h3>CloudShop</h3><p>Cloud-native application services, deployed with Docker, Kubernetes, GCP and GitHub Actions.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>GCP</li><li>Docker</li></ul></article>
+    </div>
+    <h2>Experience</h2>
+    <div class="info__grid">
+      <article><h3>Digital Mojo</h3><p class="info__role">AI &amp; Automation Intern · Hyderabad · Nov 2026 – Present</p>
+        <p>Building n8n workflows with WhatsApp Business API, OpenAI and Supabase, and working on internal apps in React, Next.js and Firebase.</p></article>
+      <article><h3>Learnwik Solutions</h3><p class="info__role">VLSI Design Intern · Hyderabad · Sep – Nov 2025</p>
+        <p>Troubleshooting, validation, workflow improvement and technical documentation.</p></article>
+      <article><h3>MLR Institute of Technology</h3><p class="info__role">B.Tech · 2021 – 2025</p>
+        <p>Electronics &amp; Telecommunication Engineering.</p></article>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====================================================================== -->
+<footer class="fin" id="fin" aria-label="Closing">
+  <div class="fin__pin">
+  <h2 class="sr-only">Khayum Mohammad</h2>
+
+  <div class="fin__stage1" id="finStage1">
+    <canvas id="finBack" aria-hidden="true"></canvas>
+    <canvas id="finMan" aria-hidden="true"></canvas>
+
+    <p class="f-cap f-cap--tl" aria-hidden="true">
+      Ideas<br>Agents<br>Automation<br>Real Impact
+    </p>
+    <blockquote class="f-cap f-cap--quote">
+      &ldquo;Let<br>The<br>Agents<br>Work.&rdquo;
+    </blockquote>
+    <p class="f-cap f-cap--blw" aria-hidden="true">An<br>Engineer&rsquo;s<br>World</p>
+    <p class="f-cap f-cap--tr" aria-hidden="true">
+      Same<br>Passion<br>A Smarter<br>Tomorrow
+    </p>
+    <p class="f-cap f-cap--br" aria-hidden="true">Prompt<br>Build<br>Automate<br>Repeat</p>
+  </div>
+
+  <div class="fin__dim" id="finDim" aria-hidden="true"></div>
+
+  <!-- the second frame of the finale: slides in from the left on scroll.
+       Dormant until its image exists (see boot6's candidate list). -->
+  <figure class="fin__frame2" id="finFrame2" aria-hidden="true" hidden>
+    <img id="finFrame2Img" alt="" draggable="false" decoding="async">
+  </figure>
+
+  <div class="fin__bar">
+    <a href="mailto:khayumm25@gmail.com" data-nav>Contact</a>
+    <nav class="fin__soc" aria-label="Social">
+      <a href="https://github.com/khayumm25-zaD" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/khayum-mohammad-593a13374" rel="me noopener" target="_blank">LinkedIn</a>
+    </nav>
+    <small class="fin__c">&copy; 2026 Khayum Mohammad &mdash; All rights reserved</small>
+  </div>
+  </div>
+</footer>
+
+<script type="module" src="src/main.js?v=3"></script>
+</body>
+</html>

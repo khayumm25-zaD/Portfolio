@@ -1,0 +1,26 @@
+.gallery { position: relative; z-index: 2; background: #000; }
+.gallery__pin { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }
+#galleryStage { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gallery__world, .gallery__deck { position: absolute; inset: 0; }
+.gallery__person { position: absolute; z-index: 20; object-fit: contain; object-position: bottom;
+  pointer-events: none; user-select: none; }
+.screen { position: absolute; padding: 0; border: 0; background: none; cursor: pointer;
+  animation: float 7s ease-in-out infinite alternate; transition: scale .35s var(--ease-out); }
+.screen[hidden] { display: none; }
+.screen img { display: block; width: 100%; height: 100%; }
+.screen span { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; padding: 4px 10px;
+  white-space: nowrap; font: 500 11px var(--ui); letter-spacing: .16em; text-transform: uppercase;
+  color: #fff; background: rgba(0, 0, 0, .85); border: 1px solid var(--ink); opacity: 0; transition: opacity .25s; }
+.screen:hover, .screen:focus-visible { scale: 1.12; z-index: 30 !important; }
+.screen:hover span, .screen:focus-visible span { opacity: 1; }
+@keyframes float { to { translate: 0 -10px; } }
+.g-label { position: absolute; margin: 0; pointer-events: none; z-index: 40; text-transform: uppercase;
+  font-size: 10px; font-weight: 400; letter-spacing: .3em; line-height: 2; color: var(--dim); }
+.g-label--projects { left: 50%; bottom: 2%; translate: -50% 0; font: 400 clamp(30px, 5vw, 80px)/1 var(--disp);
+  letter-spacing: .06em; color: var(--paper); }
+.g-label--ideas { left: 3%; top: 4%; }
+.g-label--scroll { right: 3%; top: 4%; text-align: right; }
+.g-label--real { left: 3%; bottom: 4%; }
+.g-label--tomorrow { right: 3%; bottom: 4%; text-align: right; }
+.g-label--num { left: 50%; top: 2%; translate: -50% 0; font: 400 26px var(--disp); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } }

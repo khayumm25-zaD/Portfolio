@@ -1,0 +1,116 @@
+.chrono { position: relative; z-index: 2; background: radial-gradient(ellipse 70% 55% at 50% 58%, #240808 0%, #0d0404 55%, #080303 100%); }
+.chrono__pin { position: relative; height: 100svh; min-height: 560px; display: flex; flex-direction: column;
+  align-items: center; padding: clamp(20px, 4.5vh, 56px) clamp(16px, 4vw, 64px) clamp(18px, 4vh, 48px); }
+.chrono__over { margin: 0 0 8px; font-size: 11px; letter-spacing: .42em; text-transform: uppercase; color: var(--ink-hot); }
+.chrono__title { margin: 0; text-align: center; text-transform: uppercase;
+  font: 400 clamp(28px, min(4.2vw, 7vh), 64px)/1.05 var(--disp); }
+
+/* the dial fills whatever height is left, the year sits inside it */
+.chrono__stage { position: relative; flex: 1; min-height: 0; width: 100%; margin: clamp(8px, 2vh, 24px) 0;
+  container-type: size; display: flex; justify-content: center; align-items: flex-end; }
+.chrono__dial { position: absolute; bottom: 0; left: 50%; translate: -50% 0; aspect-ratio: 1000 / 520;
+  width: min(100cqw, 100cqh * 1000 / 520); }
+.chrono__dial svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; }
+.dial__arc { stroke: rgba(222, 27, 28, .45); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.dial__ticks path { stroke: rgba(237, 237, 237, .18); stroke-width: 2; }
+.dial__ticks path.is-major { stroke: rgba(237, 237, 237, .7); stroke-width: 3; }
+.dial__hand { transform-origin: 500px 500px; transition: transform .8s cubic-bezier(.3, 1.25, .4, 1); }
+.dial__hand path { stroke: #de1b1c; stroke-width: 3; opacity: .7; }
+.dial__hand circle { fill: #ff2a2b; filter: drop-shadow(0 0 10px #ff2a2b); }
+.chrono__story { position: relative; text-align: center; width: min(100cqw, 100cqh * 1000 / 520); padding-bottom: 2cqh; }
+.chrono__story b { display: block; font: 400 min(34cqh, 24cqw)/.95 var(--disp); color: var(--paper);
+  text-shadow: 0 0 50px rgba(222, 27, 28, .55); }
+.chrono__story em { display: block; margin: 2cqh 0; font-style: normal; font-size: clamp(11px, 3.4cqh, 17px);
+  letter-spacing: .42em; text-transform: uppercase; color: var(--ink-hot); }
+.chrono__story ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chrono__story li { padding: 5px 14px; border: 1px solid #5a2a2a; background: rgba(0, 0, 0, .55);
+  font-size: clamp(12px, 3.4cqh, 16px); color: #eee; }
+.chrono__story > * { animation: story-in .45s var(--ease-out) both; }
+@keyframes story-in { from { opacity: 0; translate: 0 10px; } }
+
+/* the rail: years already passed are filled in red */
+.chrono__deck { --fill: 0; position: relative; display: grid; grid-template-columns: repeat(6, 1fr);
+  width: 100%; max-width: 1100px; }
+.chrono__deck::before, .chrono__deck::after { content: ''; position: absolute; top: 6px; left: calc(100% / 12);
+  height: 2px; width: calc(100% * 5 / 6); background: #3a2222; }
+.chrono__deck::after { background: var(--ink); box-shadow: 0 0 10px var(--ink); width: calc(100% * 5 / 6 * var(--fill));
+  transition: width .8s var(--ease-out); }
+.year { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 0 4px 6px; border: 0;
+  background: none; cursor: pointer; color: #a9a0a0; font-family: var(--ui); transition: color .25s; }
+.year::before { content: ''; z-index: 1; width: 14px; height: 14px; margin-bottom: 8px; border-radius: 50%;
+  background: #1a0b0b; border: 2px solid #6a4a4a; box-sizing: border-box; transition: all .25s; }
+.year.is-past::before { background: var(--ink); border-color: var(--ink); }
+.year.is-active::before { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 5px rgba(222, 27, 28, .35); }
+.year b { font: 400 clamp(18px, 2vw, 28px)/1 var(--disp); }
+.year em { font-style: normal; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+.year span { display: none; }
+.year:hover, .year.is-active { color: #fff; }
+.year.is-active em { color: var(--ink-hot); }
+
+/* tall screens: every year, listed */
+@media (max-aspect-ratio: 19/20) {
+  .chrono__pin { height: auto; min-height: 0; padding-block: 56px; }
+  .chrono__stage { display: none; }
+  .chrono__deck { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; max-width: 640px; margin-top: 28px; }
+  .chrono__deck::before, .chrono__deck::after, .year::before { display: none; }
+  .year { justify-items: start; text-align: left; padding: 14px; border: 1px solid #3a2020; background: rgba(20, 8, 8, .88);
+    color: var(--paper); cursor: default; }
+  .year em { color: var(--ink-hot); }
+  .year span { display: block; font-size: 12px; color: #bbb; }
+  .year:last-child { border-color: var(--ink); }
+}
+/* phones held sideways: everything on one short screen */
+@media (max-height: 520px) and (min-aspect-ratio: 19/20) {
+  .chrono__pin { min-height: 0; padding-block: 12px 10px; }
+  .chrono__over, .year em { display: none; }
+  .chrono__title { font-size: 22px; }
+  .chrono__stage { margin-block: 6px 10px; }
+  .chrono__story em { margin-block: 3px 6px; }
+  .chrono__story li { padding: 2px 8px; }
+  .year::before { margin-bottom: 2px; }
+}
+/* effects */
+#chronoEmbers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.chrono__over, .chrono__title, .chrono__stage, .chrono__deck { z-index: 1; }
+.chrono__over, .chrono__title { position: relative; }
+.chrono__title { background: linear-gradient(100deg, #ededed 38%, #ff2a2b 50%, #ededed 62%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shine 6s linear infinite; }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -60% 0; } }
+.dial__lit { stroke: #ff2a2b; stroke-width: 4; stroke-dasharray: 0 360; filter: drop-shadow(0 0 7px #ff2a2b);
+  transition: stroke-dasharray .8s var(--ease-out); }
+.dial__ring { stroke: rgba(222, 27, 28, .3); stroke-width: 1.5; stroke-dasharray: 2 16; transform-origin: 500px 500px;
+  animation: spin 90s linear infinite; }
+.dial__ring--in { stroke: rgba(237, 237, 237, .14); stroke-width: 6; stroke-dasharray: 60 34 8 34;
+  animation-duration: 60s; animation-direction: reverse; }
+/* the lower half of a spinning ring stays hidden below the dial */
+.chrono__dial { clip-path: inset(-20px -20px 0 -20px); }
+@keyframes spin { to { rotate: 360deg; } }
+.dial__hand .dial__beam { stroke: none; opacity: 1; }
+.dial__needle { filter: drop-shadow(0 0 5px #ff2a2b); }
+.dial__pulse { animation: pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { from { opacity: .8; scale: 1; } to { opacity: 0; scale: 4; } }
+
+/* the year arrives with a red and blue split that snaps together */
+.chrono__story b { position: relative; animation: glitch .55s steps(2, jump-none) both; }
+.chrono__story b::before, .chrono__story b::after { content: attr(data-year); position: absolute; inset: 0;
+  pointer-events: none; mix-blend-mode: screen; opacity: 0; }
+.chrono__story b::before { color: #ff1f3d; animation: slice .55s steps(3) both; }
+.chrono__story b::after { color: #19d8ff; animation: slice-b .55s steps(3) both; }
+@keyframes glitch { 0% { opacity: 0; translate: -14px 0; scale: 1.12; } 35% { opacity: 1; translate: 9px 0; }
+  60% { translate: -4px 0; scale: 1; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes slice { 0% { opacity: .9; translate: -18px 0; clip-path: inset(10% 0 60% 0); }
+  50% { opacity: .7; translate: 14px 0; clip-path: inset(55% 0 12% 0); } 99% { opacity: .5; translate: -4px 0; }
+  100% { opacity: 0; translate: 0 0; } }
+@keyframes slice-b { 0% { opacity: .9; translate: 18px 0; clip-path: inset(58% 0 8% 0); }
+  50% { opacity: .7; translate: -14px 0; clip-path: inset(8% 0 55% 0); } 99% { opacity: .5; translate: 4px 0; }
+  100% { opacity: 0; translate: 0 0; } }
+.chrono__story li { animation: story-in .4s var(--ease-out) both; animation-delay: calc(.15s + var(--n) * .09s);
+  border-color: rgba(255, 42, 43, .45); box-shadow: inset 0 0 14px rgba(222, 27, 28, .25); }
+.year b, .year em { transition: scale .25s var(--ease-out); }
+.year.is-active b, .year.is-active em { scale: 1.15; }
+.year.is-active b { text-shadow: 0 0 18px rgba(255, 42, 43, .9); }
+@media (max-aspect-ratio: 19/20) { .year.is-active b, .year.is-active em { scale: none; } }
+
+@media (prefers-reduced-motion: reduce) { .dial__hand, .chrono__deck::after { transition: none; } .chrono__story > *, .chrono__story li, .chrono__story b::before, .chrono__story b::after,
+  .chrono__title, .dial__ring, .dial__pulse { animation: none; } .dial__lit { transition: none; } }

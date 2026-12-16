@@ -1,0 +1,60 @@
+.fx-progress { position: fixed; z-index: 60; left: 0; top: 0; width: 100%; height: 3px; transform-origin: 0 50%;
+  scale: 0 1; background: linear-gradient(90deg, #6d0a0c, #ff2a2b); box-shadow: 0 0 10px #ff2a2b; pointer-events: none; }
+.fx-embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* hero */
+.fx #stage { transition: transform .35s ease-out; }
+.fx .welcome__text { display: inline-block; animation: fx-flicker 5s steps(1) infinite; }
+@keyframes fx-flicker { 0%, 91%, 100% { text-shadow: none; translate: 0 0; }
+  92% { text-shadow: -4px 0 #ff1f3d, 4px 0 #19d8ff; translate: 3px 0; }
+  94% { text-shadow: 4px 0 #ff1f3d, -4px 0 #19d8ff; translate: -3px 0; } 96% { text-shadow: none; translate: 0 0; } }
+.pitch .btn { transition: translate .25s, box-shadow .25s, background .25s; }
+.pitch .btn:hover { translate: 0 -3px; box-shadow: 0 8px 22px rgba(222, 27, 28, .55); }
+
+/* skills, work and experience */
+.info { overflow: hidden; background: radial-gradient(ellipse 60% 40% at 85% 0, rgba(150, 14, 18, .28), transparent 70%),
+  radial-gradient(ellipse 50% 40% at 0 100%, rgba(150, 14, 18, .22), transparent 70%), #080303; }
+.info > h2, .info__grid { position: relative; z-index: 1; }
+.info h2 { width: fit-content; max-width: 100%; background: linear-gradient(100deg, #ededed 38%, #ff2a2b 50%, #ededed 62%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: fx-shine 6s linear infinite; }
+@keyframes fx-shine { from { background-position: 100% 0; } to { background-position: -60% 0; } }
+.info article { --mx: 50%; --my: 0%; position: relative; overflow: hidden;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 42, 43, .0), transparent 70%), #100707;
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .2s ease-out, border-color .3s, box-shadow .3s; }
+.info article::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--ink), transparent); scale: .22 1; transform-origin: left; transition: scale .5s var(--ease-out); }
+.info article:hover { border-color: rgba(255, 42, 43, .7); box-shadow: 0 14px 40px rgba(222, 27, 28, .25);
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 42, 43, .22), transparent 70%), #100707; }
+.info article:hover::before { scale: 1 1; }
+.tags li { transition: translate .2s, background .2s, border-color .2s, box-shadow .2s; }
+.tags li:hover { translate: 0 -3px; background: var(--ink); border-color: var(--ink); box-shadow: 0 6px 16px rgba(222, 27, 28, .5); }
+.fx-rise { opacity: 0; translate: 0 34px; }
+.fx-rise.is-in { opacity: 1; translate: 0 0; transition: opacity .6s ease var(--d), translate .7s var(--ease-out) var(--d),
+  transform .2s ease-out, border-color .3s, box-shadow .3s; }
+.fx .info article .tags li { opacity: 0; scale: .7; }
+.fx .info article.is-in .tags li { opacity: 1; scale: 1; transition: opacity .35s ease calc(var(--d) + .25s + var(--i) * 55ms),
+  scale .35s var(--ease-out) calc(var(--d) + .25s + var(--i) * 55ms), translate .2s, background .2s, border-color .2s; }
+
+/* projects */
+.fx .gallery__deck, .fx .gallery__person { transition: transform .4s ease-out; }
+.fx .gallery__deck { pointer-events: none; }
+.fx .screen { pointer-events: auto; }
+.fx .screen img { opacity: 0; transform: translateY(60px) scale(.8); }
+.fx .gallery__pin.is-in .screen img { opacity: 1; transform: none; transition: opacity .6s ease, transform .8s var(--ease-out), filter .3s; }
+.fx .gallery__pin.is-in .screen:nth-child(3n+2) img { transition-delay: .12s, .12s, 0s; }
+.fx .gallery__pin.is-in .screen:nth-child(3n) img { transition-delay: .24s, .24s, 0s; }
+.screen:hover img, .screen:focus-visible img { filter: drop-shadow(0 0 18px rgba(255, 42, 43, .9)) brightness(1.15); }
+.fx .gallery__person { animation: fx-aura 3s ease-in-out infinite alternate; }
+@keyframes fx-aura { from { filter: drop-shadow(0 0 4px rgba(255, 42, 43, .4)); } to { filter: drop-shadow(0 0 18px rgba(255, 42, 43, .9)); } }
+.g-label--projects { text-shadow: 0 0 26px rgba(255, 42, 43, .8); }
+
+/* film title and closing shot */
+.fx .universe.is-on .universe__name { animation: fx-flicker 4s steps(1) infinite; }
+#finStage1 .fx-embers { z-index: 2; }
+.fx #finBack, .fx #finMan { transition: transform .4s ease-out; }
+.fx .fin__stage1::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 90, 70, .22) 50%, transparent 58%) 0 0 / 300% 100%;
+  animation: fx-shine 7s linear infinite; }
+.fin__soc a, .fin__bar > a { transition: letter-spacing .3s, color .3s, text-shadow .3s; }
+.fin__bar a:hover { letter-spacing: .42em; }

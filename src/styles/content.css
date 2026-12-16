@@ -1,0 +1,52 @@
+/* hero pitch */
+.pitch { position: absolute; z-index: 16; left: var(--edge); bottom: 28px; max-width: min(330px, 30vw);
+  font-size: 14px; line-height: 1.5; color: #d8d8d8; text-shadow: 0 0 8px #000; }
+.pitch p { margin: 0 0 14px; }
+.pitch b { color: #fff; font-weight: 600; }
+.pitch div { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { padding: 9px 18px; border: 1px solid rgba(255,255,255,.45); color: #fff; text-decoration: none;
+  font-size: 11px; letter-spacing: .24em; text-transform: uppercase; background: rgba(0,0,0,.55); }
+.btn--solid, .btn:hover { background: var(--ink); border-color: var(--ink); }
+html.is-booting .pitch { opacity: 0; }
+
+/* skills, work and experience */
+html { scroll-behavior: smooth; }
+.info { position: relative; z-index: 2; background: #080303; padding: clamp(56px, 9vh, 96px) max(20px, calc((100vw - 1140px) / 2)); }
+.info h2 { margin: 0 0 28px; font: 400 clamp(32px, 4.4vw, 58px)/1 var(--disp); text-transform: uppercase; }
+.info h2::after { content: ''; display: block; width: 56px; height: 3px; margin-top: 14px; background: var(--ink); }
+.info__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.info__grid + h2 { margin-top: 72px; }
+.info article { padding: 22px; border: 1px solid #2c1717; background: #100707; }
+.info h3 { margin: 0 0 10px; font-size: 18px; font-weight: 600; letter-spacing: .04em; color: #fff; }
+.info p { margin: 0 0 14px; font: 15px/1.6 system-ui, sans-serif; color: #c4bcbc; }
+.info p.info__role { margin-bottom: 8px; font-size: 13px; color: var(--ink-hot); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tags li { padding: 4px 10px; border: 1px solid #4a2525; font-size: 12px; letter-spacing: .06em; color: #e6dede; }
+
+/* alignment */
+.g-label--projects { font-size: clamp(28px, 3.4vw, 60px); bottom: 1.5%; }
+
+/* phones, and tablets held upright */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .pitch { left: 16px; right: 16px; bottom: 56px; max-width: 520px; margin: 0 auto; text-align: center;
+    font-size: 13px; padding: 14px; background: rgba(0,0,0,.72); }
+  .pitch div { justify-content: center; }
+  .sfx { bottom: 12px; }
+  .gallery .g-label--ideas, .gallery .g-label--scroll, .gallery .g-label--real,
+  .gallery .g-label--tomorrow { display: none; }
+  .fin .f-cap { display: none; }
+  .fin .fin__bar { padding-bottom: 52px; }
+}
+@media (max-width: 760px) {
+  .grid-dots, .chip { display: none; }
+  .info article { padding: 18px; }
+  .info__grid { grid-template-columns: 1fr; }
+}
+/* phones held sideways */
+@media (max-height: 520px) and (orientation: landscape) {
+  .chip, .grid-dots, .arrows { display: none; }
+  .pitch { bottom: 12px; max-width: 250px; font-size: 12px; padding: 10px; background: rgba(0,0,0,.72); }
+  .pitch p { margin-bottom: 8px; }
+  .btn { padding: 7px 10px; letter-spacing: .14em; }
+  .sfx { bottom: 12px; }
+}
